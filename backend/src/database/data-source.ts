@@ -10,8 +10,8 @@ export const AppDataSource = new DataSource({
   type: 'mssql',
   host: configService.get<string>('DB_HOST', 'localhost'),
   port: Number(configService.get('DB_PORT', '1433')), // ✅ Ensure it's a number
-  username: configService.get<string>('DB_USERNAME', 'ecommerce_user'),
-  password: configService.get<string>('DB_PASSWORD', 'ashna1273'),
+  username: configService.getOrThrow<string>('DB_USERNAME'),
+  password: configService.getOrThrow<string>('DB_PASSWORD'),
   database: configService.get<string>('DB_NAME', 'ECommerceDB'),
   synchronize: false,
   logging: true,
